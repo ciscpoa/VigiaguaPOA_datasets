@@ -128,14 +128,14 @@ app = dash.Dash(
     update_title="Processando...",
 )
 server = app.server
-app.title = "SisaguaPOA — Dados de Porto Alegre"
+app.title = "VIGIAGUA — Dados de Porto Alegre"
 app.index_string = """<!DOCTYPE html>
 <html lang="pt-BR">
     <head>
         {%metas%}
         <title>{%title%}</title>
-        <meta name="theme-color" content="#d55930">
-        <meta name="description" content="Extração de dados abertos do SISAGUA para Porto Alegre, com planilhas de até 100.000 registros.">
+        <meta name="theme-color" content="#176a9d">
+        <meta name="description" content="VIGIAGUA: dados do município de Porto Alegre, com planilhas de até 100.000 registros.">
         {%favicon%}
         {%css%}
     </head>
@@ -152,33 +152,17 @@ app.index_string = """<!DOCTYPE html>
 hoje = datetime.now()
 app.layout = html.Div(className="app-shell", children=[
     html.A("Pular para o conteúdo", href="#conteudo", className="skip-link"),
-    html.Aside(className="barra-lateral", children=[
-        html.Div(className="marca", children=[
-            html.Span("SISAGUA", className="marca-sisagua"),
-            html.Span("PORTO ALEGRE", className="marca-cidade"),
-        ]),
-        html.P("Dados abertos para o Vigiagua, processados online e preparados para o Excel.", className="resumo-lateral"),
-        html.Nav(className="etapas", **{"aria-label": "Etapas da extração"}, children=[
-            html.A([html.Span("01", className="numero-etapa"), "Filtros"], href="#filtros"),
-            html.A([html.Span("02", className="numero-etapa"), "Andamento"], href="#andamento"),
-            html.A([html.Span("03", className="numero-etapa"), "Arquivos"], href="#arquivos"),
-        ]),
-        html.Div(className="nota-lateral", children=[
-            html.Strong("Execução na nuvem"),
-            html.P("A base nacional não precisa passar pelo computador da Procempa. Seu navegador recebe somente o resultado."),
-        ]),
-        html.A(
-            "Fonte oficial: Portal de Dados Abertos do SUS",
-            href="https://dadosabertos.saude.gov.br/dataset?q=sisagua",
-            target="_blank",
-            rel="noopener noreferrer",
-            className="fonte-oficial",
+    html.Header(className="logos-painel", children=[
+        html.Img(
+            src="/assets/logos-saude.png",
+            alt="CISC, DVS, SUS e Prefeitura de Porto Alegre — Secretaria de Saúde",
+            className="logos-saude",
         ),
     ]),
     html.Main(id="conteudo", className="conteudo", children=[
         html.Header(className="cabecalho", children=[
             html.P("Vigilância da Qualidade da Água para Consumo Humano", className="sobre-titulo"),
-            html.H1("Dados de Porto Alegre, sem abrir a base nacional no Excel"),
+            html.H1("VIGIAGUA: Dados do município de Porto Alegre"),
             html.P(
                 "Escolha o banco e o período. O sistema filtra município e competência, processa em blocos e separa o resultado em arquivos de até 100.000 registros.",
                 className="texto-apoio",

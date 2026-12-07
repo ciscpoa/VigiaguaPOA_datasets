@@ -103,7 +103,7 @@ Abra `http://127.0.0.1:8050`.
 - `tarefas.py`: fila local, segundo plano, cancelamento, expiração e pacotes ZIP.
 - `nucleo_sisagua.py`: download, API, leitura em chunks, filtros e XLSX.
 - `catalogo_sisagua.json`: bancos e recursos oficiais.
-- `assets/`: estilos e fontes locais IBM Plex.
+- `assets/`: estilos, fontes locais IBM Plex, imagem de Porto Alegre e logos institucionais.
 - `render.yaml` / `Procfile`: inicialização no Render.
 
 ## Verificações realizadas
