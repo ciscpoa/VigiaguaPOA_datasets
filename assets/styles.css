@@ -255,6 +255,31 @@ progress::-moz-progress-bar { background: var(--destaque); }
 .partes .lista-downloads { padding: 8px 0 0 16px; }
 .avisos-extracao { margin-top: 24px; }
 .avisos-extracao li { margin-bottom: 8px; }
+.texto-dicionarios { margin: 0 auto 22px; text-align: center; }
+.grade-dicionarios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cartao-dicionario {
+  display: flex;
+  min-width: 0;
+  min-height: 112px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  text-decoration: none;
+}
+.cartao-dicionario:hover { border-color: var(--destaque); background: var(--superficie-suave); color: var(--destaque-escuro); }
+.cartao-dicionario strong { margin: 5px 0; font-weight: 500; line-height: 1.35; }
+.formato-dicionario {
+  color: var(--destaque-escuro);
+  font-family: var(--fonte-dados);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.nome-dicionario { color: var(--texto-secundario); font-size: 0.8rem; line-height: 1.35; }
 .rodape { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; padding-top: 24px; color: var(--texto-secundario); font-size: 0.82rem; text-align: center; }
 .rodape p { margin: 0; }
 
@@ -273,6 +298,7 @@ progress::-moz-progress-bar { background: var(--destaque); }
   .acoes { flex-direction: column; }
   .acoes .botao { width: 100%; }
   .download-principal { width: 100%; }
+  .grade-dicionarios { grid-template-columns: 1fr; }
   .rodape { flex-direction: column; }
 }
 
