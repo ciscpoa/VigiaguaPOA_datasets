@@ -20,6 +20,33 @@ def opcoes_bancos():
     return [{"label": b["title"], "value": b["name"]} for b in tarefas.CATALOGO.bancos]
 
 
+def render_dicionarios():
+    cartoes = []
+    for banco in tarefas.CATALOGO.bancos:
+        recursos = [
+            r for r in banco.get("resources", [])
+            if str(r.get("format", "")).upper() in {"ODT", "PDF"} and r.get("url")
+        ]
+        for recurso in recursos:
+            titulo = banco["title"].removeprefix("SISAGUA - ")
+            formato = str(recurso["format"]).upper()
+            cartoes.append(html.A(
+                className="cartao-dicionario",
+                href=recurso["url"],
+                target="_blank",
+                rel="noopener noreferrer",
+                **{"aria-label": f"Baixar {recurso.get('name') or 'dicionário'} em {formato}"},
+                children=[
+                    html.Span(f"{formato} · documento oficial", className="formato-dicionario"),
+                    html.Strong(titulo),
+                    html.Span(recurso.get("name") or "Dicionário de dados", className="nome-dicionario"),
+                ],
+            ))
+    if not cartoes:
+        return html.P("Nenhum dicionário foi encontrado no catálogo.", className="estado-vazio")
+    return cartoes
+
+
 def periodo(texto: str | None, rotulo: str):
     try:
         data = datetime.strptime((texto or "").strip(), "%m/%Y")
@@ -225,9 +252,19 @@ app.layout = html.Div(className="app-shell", children=[
                 ]),
             ]),
         ]),
-        html.Section(id="arquivos", className="secao secao-final", children=[
+        html.Section(id="arquivos", className="secao", children=[
             html.Div(className="rotulo-secao", children=[html.Span("03"), html.H2("Arquivos")]),
             html.Div(id="resultados", className="conteudo-secao", children=render_resultado(None)),
+        ]),
+        html.Section(id="dicionarios", className="secao secao-final", children=[
+            html.Div(className="rotulo-secao", children=[html.Span("04"), html.H2("Dicionários de dados")]),
+            html.Div(className="conteudo-secao", children=[
+                html.P(
+                    "Consulte o significado das colunas, categorias e regras de cada banco. Os documentos oficiais abrem em uma nova guia e estão em ODT ou PDF.",
+                    className="texto-apoio texto-dicionarios",
+                ),
+                html.Div(id="lista-dicionarios", className="grade-dicionarios", children=render_dicionarios()),
+            ]),
         ]),
         html.Footer(className="rodape", children=[
             html.P("Dados públicos. Nenhuma senha institucional é solicitada ou armazenada."),
@@ -304,6 +341,7 @@ def iniciar_operacao(n_extrair, n_testar, n_catalogo, banco, inicio_texto, fim_t
     Output("btn-cancelar", "disabled"),
     Output("poll", "disabled"),
     Output("banco", "options"),
+    Output("lista-dicionarios", "children"),
     Input("poll", "n_intervals"),
     State("job-atual", "data"),
     prevent_initial_call=True,
@@ -326,6 +364,7 @@ def acompanhar(_intervalos, job):
             True,
             True,
             no_update,
+            no_update,
         )
     running = snap["status"] == "running"
     titulos = {
@@ -337,7 +376,9 @@ def acompanhar(_intervalos, job):
     progresso = snap["progresso"]
     if progresso is not None:
         progresso = round(progresso * 100, 2)
-    opcoes = opcoes_bancos() if snap["tipo"] == "catalogo" and snap["status"] == "done" else no_update
+    atualizou_catalogo = snap["tipo"] == "catalogo" and snap["status"] == "done"
+    opcoes = opcoes_bancos() if atualizou_catalogo else no_update
+    dicionarios = render_dicionarios() if atualizou_catalogo else no_update
     return (
         titulos.get(snap["status"], "Andamento"),
         snap["mensagem"],
@@ -351,6 +392,7 @@ def acompanhar(_intervalos, job):
         not running,
         not running,
         opcoes,
+        dicionarios,
     )
 
 
