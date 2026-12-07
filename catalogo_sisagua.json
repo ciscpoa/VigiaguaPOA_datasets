@@ -1,0 +1,1156 @@
+[
+  {
+    "name": "sisagua-populacao-abastecida",
+    "title": "SISAGUA - População Abastecida",
+    "resources": [
+      {
+        "name": "Dicionario de dados",
+        "format": "ODT",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/dicionario_cadastro_populacao_abastecida.odt"
+      },
+      {
+        "name": "Cadastro - População abastecida",
+        "format": "API",
+        "url": "https://apidadosabertos.saude.gov.br/v1/#/SISAGUA/get_sisagua_populacao_abastecida"
+      },
+      {
+        "name": "Cadastro população abastecida",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_populacao_abastecida_csv.zip"
+      },
+      {
+        "name": "Cadastro - População abastecida",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_populacao_abastecida_json.zip"
+      },
+      {
+        "name": "Cadastro - População abastecida",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_populacao_abastecida_xml.zip"
+      }
+    ]
+  },
+  {
+    "name": "sisagua-controle-semestral",
+    "title": "SISAGUA - Controle Semestral",
+    "resources": [
+      {
+        "name": "Dicionário - Controle Semestral",
+        "format": "ODT",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/dicionario_controle_semestral.odt"
+      },
+      {
+        "name": "Controle Semestral",
+        "format": "API",
+        "url": "https://apidadosabertos.saude.gov.br/v1/#/SISAGUA/get_sisagua_controle_semestral"
+      },
+      {
+        "name": "Controle semestral - 2026",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2026_csv.zip"
+      },
+      {
+        "name": "Controle semestral - 2025",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2025_csv.zip"
+      },
+      {
+        "name": "Controle semestral - 2024",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2024_csv.zip"
+      },
+      {
+        "name": "Controle semestral - 2023",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2023_csv.zip"
+      },
+      {
+        "name": "Controle semestral - 2022",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2022_csv.zip"
+      },
+      {
+        "name": "Controle semestral - 2021",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2021_csv.zip"
+      },
+      {
+        "name": "Controle semestral - 2020",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2020_csv.zip"
+      },
+      {
+        "name": "Controle semestral - 2019",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2019_csv.zip"
+      },
+      {
+        "name": "Controle semestral - 2018",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2018_csv.zip"
+      },
+      {
+        "name": "Controle semestral - 2017",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2017_csv.zip"
+      },
+      {
+        "name": "Controle semestral - 2016",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2016_csv.zip"
+      },
+      {
+        "name": "Controle semestral - 2015",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2015_csv.zip"
+      },
+      {
+        "name": "Controle semestral - 2014",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2014_csv.zip"
+      },
+      {
+        "name": "Controle semestral - 2026",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2026_json.zip"
+      },
+      {
+        "name": "Controle semestral - 2025",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2025_json.zip"
+      },
+      {
+        "name": "Controle semestral - 2024",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2024_json.zip"
+      },
+      {
+        "name": "Controle semestral - 2023",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2023_json.zip"
+      },
+      {
+        "name": "Controle semestral - 2022",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2022_json.zip"
+      },
+      {
+        "name": "Controle semestral - 2021",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2021_json.zip"
+      },
+      {
+        "name": "Controle semestral - 2020",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2020_json.zip"
+      },
+      {
+        "name": "Controle semestral - 2019 ",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2019_json.zip"
+      },
+      {
+        "name": "Controle semestral - 2018",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2018_json.zip"
+      },
+      {
+        "name": "Controle semestral - 2017",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2017_json.zip"
+      },
+      {
+        "name": "Controle semestral - 2016",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2016_json.zip"
+      },
+      {
+        "name": "Controle semestral - 2015",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2015_json.zip"
+      },
+      {
+        "name": "Controle semestral - 2014",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2014_json.zip"
+      },
+      {
+        "name": "Controle semestral - 2026",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2026_xml.zip"
+      },
+      {
+        "name": "Controle semestral - 2025",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2025_xml.zip"
+      },
+      {
+        "name": "Controle semestral - 2024",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2024_xml.zip"
+      },
+      {
+        "name": "Controle semestral - 2023",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2023_xml.zip"
+      },
+      {
+        "name": "Controle semestral - 2022",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2022_xml.zip"
+      },
+      {
+        "name": "Controle semestral - 2021",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2021_xml.zip"
+      },
+      {
+        "name": "Controle semestral - 2020",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2020_xml.zip"
+      },
+      {
+        "name": "Controle semestral - 2019",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2019_xml.zip"
+      },
+      {
+        "name": "Controle semestral - 2018",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2018_xml.zip"
+      },
+      {
+        "name": "Controle semestral - 2017",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2017_xml.zip"
+      },
+      {
+        "name": "Controle semestral - 2016",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2016_xml.zip"
+      },
+      {
+        "name": "Controle semestral - 2015",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2015_xml.zip"
+      },
+      {
+        "name": "Controle semestral - 2014",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_semestral_2014_xml.zip"
+      }
+    ]
+  },
+  {
+    "name": "sisagua-pontos-de-captacao",
+    "title": "SISAGUA - Pontos de captação",
+    "resources": [
+      {
+        "name": "Dicionário de Dados - Ponto de Captação",
+        "format": "ODT",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/dicionario_cadastro_pontos_de_captacao.odt"
+      },
+      {
+        "name": "Pontos de Captação",
+        "format": "API",
+        "url": "https://apidadosabertos.saude.gov.br/v1/#/SISAGUA/get_sisagua_pontos_de_captacao"
+      },
+      {
+        "name": "Pontos de Captação",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_pontos_captacao_csv.zip"
+      },
+      {
+        "name": "Pontos de Captação",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_pontos_captacao_json.zip"
+      },
+      {
+        "name": "Pontos de Captação",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_pontos_captacao_xml.zip"
+      }
+    ]
+  },
+  {
+    "name": "sisagua-vigilancia-demais-parametros",
+    "title": "SISAGUA - Vigilância - Demais parâmetros",
+    "resources": [
+      {
+        "name": "Dicionário - Vigilância demais parâmetros",
+        "format": "ODT",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/dicionario_vigilancia_demais_parametros.odt"
+      },
+      {
+        "name": "Vigilância - Demais parâmetros",
+        "format": "API",
+        "url": "https://apidadosabertos.saude.gov.br/v1/#/SISAGUA/get_sisagua_vigilancia_demais_parametros"
+      },
+      {
+        "name": "Vigilância - Demais parâmetros",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_demais_parametros_csv.zip"
+      },
+      {
+        "name": "Vigilância - Demais parâmetros",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_demais_parametros_json.zip"
+      },
+      {
+        "name": "Vigilância - Demais parâmetros",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_demais_parametros_xml.zip"
+      }
+    ]
+  },
+  {
+    "name": "sisagua-tratamento-de-agua",
+    "title": "SISAGUA - Tratamento de água",
+    "resources": [
+      {
+        "name": "Dicionario - Tratamento de Água",
+        "format": "ODT",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/dicionario_cadastro_tratamento_da_agua.odt"
+      },
+      {
+        "name": "Cadastro - Tratamento de Água",
+        "format": "API",
+        "url": "https://apidadosabertos.saude.gov.br/v1/#/SISAGUA/get_sisagua_tratamento_de_agua"
+      },
+      {
+        "name": "Cadastro - Tratamento de Água",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_tratamento_de_agua_csv.zip"
+      },
+      {
+        "name": "Cadastro - Tratamento de Água",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_tratamento_de_agua_json.zip"
+      },
+      {
+        "name": "Cadastro - Tratamento de Água",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_tratamento_de_agua_xml.zip"
+      }
+    ]
+  },
+  {
+    "name": "sisagua-vigilancia-parametros-basicos",
+    "title": "SISAGUA - Vigilância Parâmetros Básicos",
+    "resources": [
+      {
+        "name": "Dicionário - Vigilância de parâmetros básicos",
+        "format": "ODT",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/dicionario_vigilancia_parametros_basicos.odt"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos",
+        "format": "API",
+        "url": "https://apidadosabertos.saude.gov.br/v1/#/SISAGUA/get_sisagua_vigilancia_parametros_basicos"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2014",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2014_csv.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2015",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2015_csv.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2016",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2016_csv.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2017",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2017_csv.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2018",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2018_csv.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2019",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2019_csv.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2020",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2020_csv.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2021",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2021_csv.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2022",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2022_csv.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2023",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2023_csv.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2024",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2024_csv.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2025",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2025_csv.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2026",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2026_csv.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2014",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2014_json.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2015",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2015_json.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2016",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2016_json.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2017",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2017_json.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2018",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2018_json.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2019",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2019_json.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2020",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2020_json.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2021",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2021_json.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2022",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2022_json.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2023",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2023_json.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2024",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2024_json.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2025",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2025_json.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2026",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2026_json.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2014",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2014_xml.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2015",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2015_xml.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2016",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2016_xml.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2017",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2017_xml.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2018",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2018_xml.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2019",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2019_xml.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2020",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2020_xml.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2021",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2021_xml.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2022",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2022_xml.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2023",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2023_xml.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2024",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2024_xml.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2025",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2025_xml.zip"
+      },
+      {
+        "name": "Vigilância de parâmetros básicos - 2026",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_parametros_basicos_2026_xml.zip"
+      }
+    ]
+  },
+  {
+    "name": "sisagua-cadastro-carro-pipa-procedencia",
+    "title": "SISAGUA - Cadastro Carro Pipa Procedência",
+    "resources": [
+      {
+        "name": "Dicionário - Cadastro carro pipa - Procedência",
+        "format": "ODT",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/dicionario_cadastro_carro_pipa_procedencia.odt"
+      },
+      {
+        "name": "Cadastro Carro Pipa - Procedência",
+        "format": "API",
+        "url": "https://apidadosabertos.saude.gov.br/v1/#/SISAGUA/get_sisagua_cadastro_carro_pipa_procedencia"
+      },
+      {
+        "name": "Cadastro Carro Pipa - Procedência",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_carro_pipa_procedencia_csv.zip"
+      },
+      {
+        "name": "Cadastro carro pipa - Procedência",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_carro_pipa_procedencia_json.zip"
+      },
+      {
+        "name": "Cadastro carro pipa - Procedência",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_carro_pipa_procedencia_xml.zip"
+      }
+    ]
+  },
+  {
+    "name": "sisagua-controle-mensal-parametros-basicos",
+    "title": "SISAGUA - Controle Mensal - Parâmetros básicos",
+    "resources": [
+      {
+        "name": "Dicionário - Controle mensal - Parâmetros Básicos",
+        "format": "PDF",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/SISAGUA%20-%20Controle%20Mensal%20Parâmetros%20Básicos%20-%20Dicionário%20de%20Dados.pdf"
+      },
+      {
+        "name": "API Sisagua - Controle mensal - Parâmetros básicos",
+        "format": "API",
+        "url": "https://apidadosabertos.saude.gov.br/v1/#/SISAGUA/get_sisagua_controle_mensal_parametros_basicos"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2026",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2026_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2025",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2025_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2024",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2024_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2023",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2023_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2022",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2022_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2021",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2021_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2020",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2020_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2019",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2019_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2018",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2018_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2017",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2017_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2016",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2016_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2015",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2015_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2014",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2014_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2026",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2026_json.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2025",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2025_json.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2024",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2024_json.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2023",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2023_json.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2022",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2022_json.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2021",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2021_json.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2020",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2020_json.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2019",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2019_json.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2018",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2018_json.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2017",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2017_json.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2016",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2016_json.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2015",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2015_json.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2014",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2014_json.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2026",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2026_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2025",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2025_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2024",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2024_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2023",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2023_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2022",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2022_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2021",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2021_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2020",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2020_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2019",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2019_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2018",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2018_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2017",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2017_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2016",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2016_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2015",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2015_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Parâmetros básicos - 2014",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_parametros_basicos_2014_xml.zip"
+      }
+    ]
+  },
+  {
+    "name": "sisagua-vigilancia-cianobacterias-e-cianotoxinas",
+    "title": "SISAGUA - Vigilância - Cianobactérias e cianotoxinas",
+    "resources": [
+      {
+        "name": "Dicionario - vigilância ciano",
+        "format": "ODT",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/dicionario_vigilancia_ciano.odt"
+      },
+      {
+        "name": "Vigilancia cianobacterias cianotoxinas",
+        "format": "API",
+        "url": "https://apidadosabertos.saude.gov.br/v1/#/SISAGUA/get_sisagua_vigilancia_cianobacterias_e_cianotoxinas"
+      },
+      {
+        "name": "Vigilância cianobactérias cianotoxinas",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_cianobacterias_cianotoxinas_csv.zip"
+      },
+      {
+        "name": "Vigilancia cianobacterias cianotoxinas",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_cianobacterias_cianotoxinas_json.zip"
+      },
+      {
+        "name": "Vigilancia cianobacterias cianotoxinas",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/vigilancia_cianobacterias_cianotoxinas_xml.zip"
+      }
+    ]
+  },
+  {
+    "name": "sisagua-cadastro-carro-pipa-populacao",
+    "title": "SISAGUA - Cadastro Carro Pipa População",
+    "resources": [
+      {
+        "name": "Dicionário - Cadastro carro pipa - População",
+        "format": "ODT",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/dicionario_cadastro_carro_pipa_populacao.odt"
+      },
+      {
+        "name": "Cadastro Carro Pipa - População",
+        "format": "API",
+        "url": "https://apidadosabertos.saude.gov.br/v1/#/SISAGUA/get_sisagua_cadastro_carro_pipa_populacao"
+      },
+      {
+        "name": "Cadastro Carro Pipa - População",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_carro_pipa_populacao_csv.zip"
+      },
+      {
+        "name": "Cadastro carro pipa - População",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_carro_pipa_populacao_json.zip"
+      },
+      {
+        "name": "Cadastro carro pipa - População",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/cadastro_carro_pipa_populacao_xml.zip"
+      }
+    ]
+  },
+  {
+    "name": "sisagua-controle-mensal-infraestrutura-operacional",
+    "title": "SISAGUA - Controle Mensal - Infraestrutura Operacional",
+    "resources": [
+      {
+        "name": "Dicionário - Controle mensal infraestrutura",
+        "format": "ODT",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/dicionario_controle_mensal_infraestrutura.odt"
+      },
+      {
+        "name": "Controle Mensal - Infraestrutura Operacional",
+        "format": "API",
+        "url": "https://apidadosabertos.saude.gov.br/v1/#/SISAGUA/get_sisagua_controle_mensal_infraestrutura_operacional"
+      },
+      {
+        "name": "Controle Mensal - Infraestrutura Operacional",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_infraestrutura_operacionais_csv.zip"
+      },
+      {
+        "name": "Controle Mensal -  Infraestrutura Operacional ",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_infraestrutura_operacionais_json.zip"
+      },
+      {
+        "name": "Controle Mensal -  Infraestrutura Operacional ",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_infraestrutura_operacionais_xml.zip"
+      }
+    ]
+  },
+  {
+    "name": "sisagua-controle-mensal-demais-parametros",
+    "title": "SISAGUA - Controle mensal - demais parâmetros",
+    "resources": [
+      {
+        "name": "Dicionário - Controle mensal - Demais parâmetros",
+        "format": "ODT",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/dicionario_controle_mensal_demais_parametros.odt"
+      },
+      {
+        "name": "Controle mensal - demais parâmetros",
+        "format": "API",
+        "url": "https://apidadosabertos.saude.gov.br/v1/#/SISAGUA/get_sisagua_controle_mensal_demais_parametros"
+      },
+      {
+        "name": "Controle mensal - demais parâmetros",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_demais_parametros_csv.zip"
+      },
+      {
+        "name": "Controle mensal - demais parâmetros",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_demais_parametros_json.zip"
+      },
+      {
+        "name": "Controle mensal - demais parâmetros",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_demais_parametros_xml.zip"
+      }
+    ]
+  },
+  {
+    "name": "sisagua-controle-mensal-plano-amostragem",
+    "title": "SISAGUA - Controle Mensal - Plano de Amostragem",
+    "resources": [
+      {
+        "name": "Dicionário - Controle mensal - Plano de amostragem",
+        "format": "ODT",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/dicionario_controle_mensal_plano_de_amostragem.odt"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem",
+        "format": "API",
+        "url": "https://apidadosabertos.saude.gov.br/v1/#/SISAGUA/get_sisagua_controle_mensal_plano_amostragem"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2014",
+        "format": "CSV",
+        "url": "https://arquivosdadosabertos.saude.gov.br/dados/sisagua/controle_mensal_plano_amostragem_2014_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2015",
+        "format": "CSV",
+        "url": "https://arquivosdadosabertos.saude.gov.br/dados/sisagua/controle_mensal_plano_amostragem_2015_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2016",
+        "format": "CSV",
+        "url": "https://arquivosdadosabertos.saude.gov.br/dados/sisagua/controle_mensal_plano_amostragem_2016_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2017",
+        "format": "CSV",
+        "url": "https://arquivosdadosabertos.saude.gov.br/dados/sisagua/controle_mensal_plano_amostragem_2017_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2018",
+        "format": "CSV",
+        "url": "https://arquivosdadosabertos.saude.gov.br/dados/sisagua/controle_mensal_plano_amostragem_2018_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2019",
+        "format": "CSV",
+        "url": "https://arquivosdadosabertos.saude.gov.br/dados/sisagua/controle_mensal_plano_amostragem_2019_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2020",
+        "format": "CSV",
+        "url": "https://arquivosdadosabertos.saude.gov.br/dados/sisagua/controle_mensal_plano_amostragem_2020_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2021",
+        "format": "CSV",
+        "url": "https://arquivosdadosabertos.saude.gov.br/dados/sisagua/controle_mensal_plano_amostragem_2021_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2022",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2022_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2023",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2023_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2024",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2024_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2025",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2025_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2026",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2026_csv.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2014",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2014_json.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2015",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2015_json.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2016",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2016_json.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2017",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2017_json.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2018",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2018_json.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2019",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2019_json.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2020",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2020_json.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2021",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2021_json.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2022",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2022_json.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2023",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2023_json.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2024",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2025_json.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2025",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2025_json.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2026",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2026_json.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2014",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2014_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2015",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2015_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2016",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2016_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2017",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2017_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2018",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2018_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2019",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2019_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2020",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2020_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2021",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2021_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2022",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2022_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2023",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2023_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2024",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2025_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2025",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2025_xml.zip"
+      },
+      {
+        "name": "Controle mensal - Plano de amostragem 2026",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_plano_amostragem_2026_xml.zip"
+      }
+    ]
+  },
+  {
+    "name": "sisagua-controle-mensal-amostras-fora-do-padrao",
+    "title": "SISAGUA - Controle mensal - Amostras fora do padrão",
+    "resources": [
+      {
+        "name": "Dicionário - Controle mensal - Amostras fora do padrão",
+        "format": "ODT",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/dicionario_controle_mensal_amostras_fora_do_padrao.odt"
+      },
+      {
+        "name": "Controle mensal - amostras fora padrão",
+        "format": "API",
+        "url": "https://apidadosabertos.saude.gov.br/v1/#/SISAGUA/get_sisagua_controle_mensal_amostras_fora_do_padrao"
+      },
+      {
+        "name": "Controle mensal - amostras fora padrão",
+        "format": "CSV",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_amostras_fora_padrao_csv.zip"
+      },
+      {
+        "name": "Controle mensal - amostras fora padrão",
+        "format": "JSON",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_amostras_fora_padrao_json.zip"
+      },
+      {
+        "name": "Controle mensal - amostras fora padrão",
+        "format": "XML",
+        "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SISAGUA/controle_mensal_amostras_fora_padrao_xml.zip"
+      }
+    ]
+  }
+]

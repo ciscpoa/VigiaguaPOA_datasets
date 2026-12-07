@@ -1,0 +1,12 @@
+dash==2.18.2
+Flask==3.0.3
+Werkzeug==3.0.6
+gunicorn==23.0.0
+plotly>=5,<7
+importlib-metadata==8.7.0
+retrying==1.4.2
+nest-asyncio==1.6.0
+requests>=2.32.3,<2.33
+pandas>=2.2.3,<2.4
+openpyxl>=3.1.5,<3.2
+pypac>=0.19,<0.20
