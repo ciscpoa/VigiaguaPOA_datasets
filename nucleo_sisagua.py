@@ -19,14 +19,11 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Callable, Iterable
+from typing import Callable
 
 import pandas as pd
 import requests
-from openpyxl import Workbook
-from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE, WriteOnlyCell
-from openpyxl.styles import Alignment, Font, PatternFill
-from openpyxl.utils import get_column_letter
+import xlsxwriter
 
 APP_NOME = "SisaguaPOA"
 PORTAL = "https://dadosabertos.saude.gov.br"
@@ -38,7 +35,8 @@ LIMITE_XLSX = 100_000  # Prioriza abertura e manipulação fluidas no Excel.
 CHUNK_CSV = 50_000
 CHUNK_DOWNLOAD = 1024 * 1024
 TENTATIVAS_REDE = 2
-USER_AGENT = "SisaguaPOA/1.2 (dados abertos; uso municipal)"
+USER_AGENT = "SisaguaPOA/1.3 (dados abertos; uso municipal)"
+ILLEGAL_CHARACTERS_RE = re.compile(r"[\000-\010]|[\013-\014]|[\016-\037]")
 
 
 class CanceladoPeloUsuario(Exception):
@@ -236,7 +234,9 @@ def _sessao() -> requests.Session:
             sessao = requests.Session()
     else:
         sessao = requests.Session()
-    sessao.headers.update({"User-Agent": USER_AGENT, "Accept-Encoding": "identity"})
+    # JSON e HTML usam compressão HTTP; somente os ZIPs pedem identidade para
+    # que o progresso e a retomada representem bytes reais do arquivo.
+    sessao.headers.update({"User-Agent": USER_AGENT})
     return sessao
 
 
@@ -247,9 +247,13 @@ def _requisicao(sessao: requests.Session, metodo: str, url: str, **kwargs) -> re
             resposta = sessao.request(metodo, url, **kwargs)
             if resposta.status_code in {429, 500, 502, 503, 504}:
                 resposta.close()
-                raise requests.RequestException(f"HTTP {resposta.status_code}")
+                raise requests.exceptions.RetryError(f"HTTP {resposta.status_code}")
             resposta.raise_for_status()
             return resposta
+        except requests.HTTPError as exc:
+            # Erros como 400, 401, 403 e 404 não melhoram com nova tentativa.
+            status = exc.response.status_code if exc.response is not None else "desconhecido"
+            raise RuntimeError(f"Falha HTTP {status} em {url}.") from exc
         except (requests.RequestException, OSError) as exc:
             ultimo = exc
             if tentativa < TENTATIVAS_REDE:
@@ -261,6 +265,13 @@ class CacheDownloads:
     def __init__(self):
         self.pasta = pasta_dados() / "downloads"
         self.pasta.mkdir(parents=True, exist_ok=True)
+        self.sessao = _sessao()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        self.sessao.close()
 
     def _caminhos(self, url: str):
         chave = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
@@ -269,10 +280,12 @@ class CacheDownloads:
     def obter(self, url: str, notif: Notificador, cancelado: threading.Event | None = None) -> Path:
         destino, metadados = self._caminhos(url)
         parcial = destino.with_suffix(".part")
-        sessao = _sessao()
         etag = tamanho = None
         try:
-            head = _requisicao(sessao, "HEAD", url, allow_redirects=True, timeout=(6, 20))
+            head = _requisicao(
+                self.sessao, "HEAD", url, headers={"Accept-Encoding": "identity"},
+                allow_redirects=True, timeout=(6, 20),
+            )
             etag = head.headers.get("ETag")
             tamanho = int(head.headers.get("Content-Length", "0")) or None
         except Exception as exc:
@@ -300,14 +313,16 @@ class CacheDownloads:
                 pass
 
         ja_baixado = parcial.stat().st_size if parcial.exists() else 0
-        headers = {"Range": f"bytes={ja_baixado}-"} if ja_baixado else {}
+        headers = {"Accept-Encoding": "identity"}
+        if ja_baixado:
+            headers["Range"] = f"bytes={ja_baixado}-"
         if ja_baixado and etag:
             headers["If-Range"] = etag  # Não mistura partes de versões diferentes.
         modo = "ab" if ja_baixado else "wb"
         nome_remoto = url.rstrip("/").rsplit("/", 1)[-1]
         notif.status(f"Baixando {nome_remoto}...")
         resposta = _requisicao(
-            sessao, "GET", url, headers=headers, stream=True,
+            self.sessao, "GET", url, headers=headers, stream=True,
             allow_redirects=True, timeout=(8, 90),
         )
         if ja_baixado and resposta.status_code != 206:
@@ -381,14 +396,25 @@ def _numero(serie: pd.Series) -> pd.Series:
 
 
 def _converter_datas(serie: pd.Series) -> pd.Series:
+    """Interpreta datas do SISAGUA sem trocar dia e mês nos formatos brasileiros."""
     texto = serie.astype("string").str.strip()
-    try:
-        datas = pd.to_datetime(texto, errors="coerce", format="mixed", dayfirst=False)
-    except TypeError:  # Compatibilidade com versões antigas do pandas.
-        datas = pd.to_datetime(texto, errors="coerce", dayfirst=False)
-    faltantes = datas.isna() & texto.str.contains("/", regex=False)
-    if faltantes.any():
-        datas.loc[faltantes] = pd.to_datetime(texto.loc[faltantes], errors="coerce", dayfirst=True)
+    datas = pd.Series(pd.NaT, index=serie.index, dtype="datetime64[ns]")
+    formato_br = texto.str.match(r"^\d{1,2}[/-]\d{1,2}[/-]\d{4}(?:$|[ T])", na=False)
+
+    def converter(valores: pd.Series, dia_primeiro: bool):
+        try:
+            return pd.to_datetime(valores, errors="coerce", format="mixed", dayfirst=dia_primeiro)
+        except TypeError:  # Compatibilidade com versões antigas do pandas.
+            return pd.to_datetime(valores, errors="coerce", dayfirst=dia_primeiro)
+
+    if formato_br.any():
+        # O pandas trata DD-MM-AAAA como ISO em alguns casos; unificar o
+        # separador garante que 01/02 e 01-02 sejam sempre 1º de fevereiro.
+        valores = texto.loc[formato_br].str.replace("-", "/", regex=False)
+        datas.loc[formato_br] = converter(valores, dia_primeiro=True)
+    demais = ~formato_br & texto.ne("").fillna(False)
+    if demais.any():
+        datas.loc[demais] = converter(texto.loc[demais], dia_primeiro=False)
     return datas
 
 
@@ -405,13 +431,31 @@ def filtrar_dataframe(df: pd.DataFrame, inicio: tuple[int, int], fim: tuple[int,
             "a extração foi interrompida para evitar entregar dados de outros municípios."
         )
 
-    mascara_municipio = pd.Series(False, index=df.index)
+    nomes_poa = None
+    if col_nome is not None:
+        nomes = df[col_nome].astype("string").str.strip().str.normalize("NFKD")
+        nomes = nomes.str.replace(r"[\u0300-\u036f]", "", regex=True).str.upper()
+        nomes_poa = nomes.str.replace(r"\s+", " ", regex=True).eq("PORTO ALEGRE").fillna(False)
+
     if col_codigo is not None:
         codigos = _numero(df[col_codigo])
-        mascara_municipio |= codigos.isin([CODIGO_POA, CODIGO_POA_COMPLETO])
-    if col_nome is not None:
-        nomes = df[col_nome].astype("string").map(normalizar_texto)
-        mascara_municipio |= nomes.eq("PORTO ALEGRE")
+        codigo_valido = codigos.notna()
+        codigo_poa = codigos.isin([CODIGO_POA, CODIGO_POA_COMPLETO])
+        # O código IBGE é a chave principal. O nome só supre código ausente ou
+        # inválido; nome e código conflitantes não podem contaminar a extração.
+        mascara_municipio = codigo_poa
+        if nomes_poa is not None:
+            conflito = codigo_valido & ~codigo_poa & nomes_poa
+            if conflito.any():
+                aviso = (
+                    "Registros com nome Porto Alegre e código IBGE divergente foram "
+                    "descartados; o código municipal foi usado como referência."
+                )
+                if aviso not in avisos:
+                    avisos.append(aviso)
+            mascara_municipio = mascara_municipio | (~codigo_valido & nomes_poa)
+    else:
+        mascara_municipio = nomes_poa
 
     col_ano = _encontrar_coluna(colunas_norm, ANOS)
     col_mes = _encontrar_coluna(colunas_norm, MESES)
@@ -425,42 +469,52 @@ def filtrar_dataframe(df: pd.DataFrame, inicio: tuple[int, int], fim: tuple[int,
     )
     idx_inicio = inicio[0] * 12 + inicio[1]
     idx_fim = fim[0] * 12 + fim[1]
+    data_inicio = pd.Timestamp(inicio[0], inicio[1], 1)
+    data_fim = pd.Timestamp(fim[0], fim[1], 1) + pd.offsets.MonthEnd(1)
+    mascara_data = pd.Series(pd.NA, index=df.index, dtype="boolean")
 
-    if col_ano is not None:
-        anos = _numero(df[col_ano])
-        if col_mes is not None:
-            meses = _numero(df[col_mes])
-            competencia = anos * 12 + meses
-            mascara_data = competencia.between(idx_inicio, idx_fim, inclusive="both")
-        elif col_semestre is not None:
-            semestres = _numero(df[col_semestre])
-            sem_inicio = anos * 12 + (semestres - 1) * 6 + 1
-            sem_fim = sem_inicio + 5
-            mascara_data = (sem_inicio <= idx_fim) & (sem_fim >= idx_inicio)
-        else:
-            mascara_data = anos.between(inicio[0], fim[0], inclusive="both")
-    elif col_transporte_inicio is not None:
+    def aplicar_periodo(mascara: pd.Series, validos: pd.Series):
+        pendentes = mascara_data.isna() & validos.fillna(False)
+        mascara_data.loc[pendentes] = mascara.loc[pendentes].astype("boolean")
+
+    anos = _numero(df[col_ano]) if col_ano is not None else None
+    if anos is not None and col_mes is not None:
+        meses = _numero(df[col_mes])
+        competencia = anos * 12 + meses
+        validos = anos.notna() & meses.between(1, 12, inclusive="both")
+        aplicar_periodo(competencia.between(idx_inicio, idx_fim, inclusive="both"), validos)
+
+    if anos is not None and col_semestre is not None and mascara_data.isna().any():
+        semestres = _numero(df[col_semestre])
+        sem_inicio = anos * 12 + (semestres - 1) * 6 + 1
+        sem_fim = sem_inicio + 5
+        validos = anos.notna() & semestres.isin([1, 2])
+        aplicar_periodo((sem_inicio <= idx_fim) & (sem_fim >= idx_inicio), validos)
+
+    if anos is not None and col_mes is None and col_semestre is None and mascara_data.isna().any():
+        aplicar_periodo(anos.between(inicio[0], fim[0], inclusive="both"), anos.notna())
+
+    if col_transporte_inicio is not None and mascara_data.isna().any():
         transporte_inicio = _converter_datas(df[col_transporte_inicio])
         transporte_fim = (
             _converter_datas(df[col_transporte_fim])
             if col_transporte_fim is not None else transporte_inicio.copy()
         )
         transporte_fim = transporte_fim.fillna(transporte_inicio)
-        data_inicio = pd.Timestamp(inicio[0], inicio[1], 1)
-        data_fim = pd.Timestamp(fim[0], fim[1], 1) + pd.offsets.MonthEnd(1)
-        mascara_data = (transporte_inicio <= data_fim) & (transporte_fim >= data_inicio)
-    elif col_data is not None:
+        mascara = (transporte_inicio <= data_fim) & (transporte_fim >= data_inicio)
+        aplicar_periodo(mascara, transporte_inicio.notna())
+
+    if col_data is not None and mascara_data.isna().any():
         datas = _converter_datas(df[col_data])
-        data_inicio = pd.Timestamp(inicio[0], inicio[1], 1)
-        data_fim = pd.Timestamp(fim[0], fim[1], 1) + pd.offsets.MonthEnd(1)
-        mascara_data = datas.between(data_inicio, data_fim, inclusive="both")
-    else:
+        aplicar_periodo(datas.between(data_inicio, data_fim, inclusive="both"), datas.notna())
+
+    if all(c is None for c in [col_ano, col_mes, col_semestre, col_transporte_inicio, col_data]):
         aviso = "Este banco não possui competência/data reconhecível; foram mantidos todos os períodos de Porto Alegre."
         if aviso not in avisos:
             avisos.append(aviso)
-        mascara_data = pd.Series(True, index=df.index)
+        mascara_data[:] = True
 
-    return df.loc[mascara_municipio & mascara_data.fillna(False)]
+    return df.loc[mascara_municipio & mascara_data.fillna(False).astype(bool)]
 
 
 def _aparar_dataframe(df: pd.DataFrame) -> pd.DataFrame:
@@ -482,6 +536,7 @@ class ExcelParticionado:
         notif: Notificador,
         colunas: list[str] | None = None,
         limite: int = LIMITE_XLSX,
+        cancelado: threading.Event | None = None,
     ):
         self.destino = destino
         self.nome_base = nome_base
@@ -492,6 +547,7 @@ class ExcelParticionado:
         self.notif = notif
         self.colunas = colunas
         self.limite = limite
+        self.cancelado = cancelado
         self.arquivos: list[str] = []
         self.linhas = 0
         self.linhas_parte = 0
@@ -500,19 +556,19 @@ class ExcelParticionado:
         self.ws = None
         self.larguras: dict[int, int] = {}
 
-    def _celula_texto(self, worksheet, valor, cabecalho=False):
-        if valor is None or (not isinstance(valor, (list, dict)) and pd.isna(valor)):
-            texto = ""
+    @staticmethod
+    def _texto(valor) -> str:
+        if valor is None:
+            return ""
+        if isinstance(valor, str):
+            texto = valor
         else:
+            if not isinstance(valor, (list, dict, tuple, set)) and pd.isna(valor):
+                return ""
             texto = str(valor)
-        texto = ILLEGAL_CHARACTERS_RE.sub("", texto)[:32767]
-        celula = WriteOnlyCell(worksheet, value=texto)
-        celula.data_type = "s"  # Evita que valores iniciados por = virem fórmulas.
-        if cabecalho:
-            celula.font = Font(bold=True, color="FFFFFF")
-            celula.fill = PatternFill("solid", fgColor="1F4E78")
-            celula.alignment = Alignment(vertical="center")
-        return celula
+        if len(texto) > 32767:
+            texto = texto[:32767]
+        return ILLEGAL_CHARACTERS_RE.sub("", texto)
 
     def _nova_parte(self):
         self.parte += 1
@@ -520,18 +576,20 @@ class ExcelParticionado:
         self.larguras = {i: min(max(len(str(c)) + 2, 10), 45) for i, c in enumerate(self.colunas, 1)}
         caminho = self.destino / f"{self.nome_base}_parte{self.parte:03d}.xlsx"
         self.arquivos.append(str(caminho))
-        self.wb = Workbook(write_only=True)
+        temporario = caminho.with_suffix(".tmp")
+        self.wb = xlsxwriter.Workbook(str(temporario), {
+            "constant_memory": True,
+            "strings_to_formulas": False,
+            "strings_to_urls": False,
+        })
+        formato_cabecalho = self.wb.add_format({
+            "bold": True, "font_color": "#FFFFFF", "bg_color": "#1F4E78", "valign": "vcenter",
+        })
 
-        ws_fontes = self.wb.create_sheet("Fontes")
-        ws_fontes.column_dimensions["A"].width = 28
-        ws_fontes.column_dimensions["B"].width = 115
-        cabecalho_fontes = []
-        for titulo in ["Item", "Informação"]:
-            celula = WriteOnlyCell(ws_fontes, value=titulo)
-            celula.font = Font(bold=True, color="FFFFFF")
-            celula.fill = PatternFill("solid", fgColor="1F4E78")
-            cabecalho_fontes.append(celula)
-        ws_fontes.append(cabecalho_fontes)
+        ws_fontes = self.wb.add_worksheet("Fontes")
+        ws_fontes.set_column(0, 0, 28)
+        ws_fontes.set_column(1, 1, 115)
+        ws_fontes.write_row(0, 0, ["Item", "Informação"], formato_cabecalho)
         metadados = [
             ("Banco", self.banco),
             ("Município", "Porto Alegre — código SISAGUA 431490"),
@@ -541,19 +599,22 @@ class ExcelParticionado:
             ("Parte", self.parte),
             ("Source Name", "Ministério da Saúde — Portal de Dados Abertos do SUS / API de Dados Abertos"),
         ]
-        for item, valor in metadados:
-            ws_fontes.append([item, valor])
+        for linha, (item, valor) in enumerate(metadados, 1):
+            ws_fontes.write(linha, 0, item)
+            ws_fontes.write(linha, 1, valor)
         for i, url in enumerate(self.fontes, 1):
-            ws_fontes.append([f"Source URL {i}", url])
+            ws_fontes.write(len(metadados) + i, 0, f"Source URL {i}")
+            ws_fontes.write(len(metadados) + i, 1, url)
 
-        self.ws = self.wb.create_sheet("Dados")
-        self.ws.freeze_panes = "A2"
-        self.ws.sheet_view.showGridLines = False
-        self.ws.row_dimensions[1].height = 30
-        self.ws.append([self._celula_texto(self.ws, c, True) for c in self.colunas])
+        self.ws = self.wb.add_worksheet("Dados")
+        self.ws.freeze_panes(1, 0)
+        self.ws.hide_gridlines(2)
+        self.ws.set_row(0, 30)
+        self.ws.write_row(0, 0, [self._texto(c) for c in self.colunas], formato_cabecalho)
         self.notif.log(f"Criando {caminho.name}...")
 
     def adicionar(self, df: pd.DataFrame):
+        conferir_cancelamento(self.cancelado)
         if df.empty:
             return
         if self.colunas is None:
@@ -563,16 +624,20 @@ class ExcelParticionado:
         if extras:
             raise EsquemaAlterado(f"Novas colunas encontradas durante a extração: {extras}")
         df = df.reindex(columns=self.colunas)
-        for linha in df.itertuples(index=False, name=None):
+        for numero, linha in enumerate(df.itertuples(index=False, name=None), 1):
+            if numero % 1000 == 0:
+                conferir_cancelamento(self.cancelado)
             if self.wb is None or self.linhas_parte >= self.limite:
                 if self.wb is not None:
                     self._fechar_parte()
                 self._nova_parte()
+            valores = [self._texto(v) for v in linha]
             if self.linhas_parte < 500:
-                for i, valor in enumerate(linha, 1):
-                    if valor is not None:
-                        self.larguras[i] = min(max(self.larguras.get(i, 10), len(str(valor)) + 2), 45)
-            self.ws.append([self._celula_texto(self.ws, v) for v in linha])
+                for i, valor in enumerate(valores, 1):
+                    self.larguras[i] = min(max(self.larguras.get(i, 10), len(valor) + 2), 45)
+            resultado = self.ws.write_row(self.linhas_parte + 1, 0, valores)
+            if resultado != 0:
+                raise OSError(f"Não foi possível gravar a linha {self.linhas + 1} no XLSX (código {resultado}).")
             self.linhas += 1
             self.linhas_parte += 1
 
@@ -580,12 +645,12 @@ class ExcelParticionado:
         if self.wb is None:
             return
         for i, largura in self.larguras.items():
-            self.ws.column_dimensions[get_column_letter(i)].width = largura
-        self.ws.auto_filter.ref = f"A1:{get_column_letter(len(self.colunas))}{self.linhas_parte + 1}"
+            self.ws.set_column(i - 1, i - 1, largura)
+        self.ws.autofilter(0, 0, self.linhas_parte, len(self.colunas) - 1)
         caminho = Path(self.arquivos[-1])
         temporario = caminho.with_suffix(".tmp")
         try:
-            self.wb.save(temporario)
+            self.wb.close()
             os.replace(temporario, caminho)
         finally:
             if temporario.exists():
@@ -602,6 +667,11 @@ class ExcelParticionado:
         return self.arquivos
 
     def descartar(self):
+        if self.wb is not None:
+            try:
+                self.wb.close()
+            except Exception:
+                pass
         self.wb = None
         self.ws = None
         for nome in self.arquivos:
@@ -619,8 +689,16 @@ def _recursos_csv(banco: dict, inicio: tuple[int, int], fim: tuple[int, int], av
     recursos = [r for r in banco.get("resources", []) if str(r.get("format", "")).upper() == "CSV" and r.get("url")]
     anuais = []
     completos = []
+    urls_vistas = set()
     for recurso in recursos:
-        anos = re.findall(r"(?<!\d)(20\d{2})(?!\d)", recurso.get("name") or "")
+        if recurso["url"] in urls_vistas:
+            aviso = f"Recurso duplicado no catálogo ignorado: {recurso['url']}"
+            if aviso not in avisos:
+                avisos.append(aviso)
+            continue
+        urls_vistas.add(recurso["url"])
+        descricao = f"{recurso.get('name') or ''} {recurso['url']}"
+        anos = re.findall(r"(?<!\d)(20\d{2})(?!\d)", descricao)
         if anos:
             anuais.append((int(anos[-1]), recurso))
         else:
@@ -717,6 +795,30 @@ def _lista_registros(payload):
     raise ValueError("A API retornou uma estrutura JSON inesperada.")
 
 
+def _consultas_api(config: dict, inicio: tuple[int, int], fim: tuple[int, int]) -> list[dict]:
+    """Agrupa períodos longos por ano para reduzir chamadas e filtra os meses localmente."""
+    modo = config["modo"]
+    if modo == "semestral":
+        return [
+            {"codigo_ibge": CODIGO_POA, "ano_de_referencia": ano}
+            for ano in range(inicio[0], fim[0] + 1)
+        ]
+    if modo == "municipio":
+        return [{"codigo_ibge": CODIGO_POA}]
+
+    campo_ano = "ano_de_referencia" if modo == "mensal_controle" else "ano"
+    campo_mes = "mes_de_referencia" if modo == "mensal_controle" else "mes"
+    consultas = []
+    for ano in range(inicio[0], fim[0] + 1):
+        meses = [mes for ano_mes, mes in _meses(inicio, fim) if ano_mes == ano]
+        if len(meses) <= 3:
+            for mes in meses:
+                consultas.append({"codigo_ibge": CODIGO_POA, campo_ano: ano, campo_mes: mes})
+        else:
+            consultas.append({"codigo_ibge": CODIGO_POA, campo_ano: ano})
+    return consultas
+
+
 def _consultar_api(
     banco: dict,
     inicio: tuple[int, int],
@@ -730,24 +832,7 @@ def _consultar_api(
     sessao = _sessao()
     sessao.headers["Accept"] = "application/json"
     url = API_BASE + config["path"]
-    consultas = []
-    if config["modo"] == "mensal_controle":
-        consultas = [
-            {"codigo_ibge": CODIGO_POA, "ano_de_referencia": ano, "mes_de_referencia": mes}
-            for ano, mes in _meses(inicio, fim)
-        ]
-    elif config["modo"] == "mensal_vigilancia":
-        consultas = [
-            {"codigo_ibge": CODIGO_POA, "ano": ano, "mes": mes}
-            for ano, mes in _meses(inicio, fim)
-        ]
-    elif config["modo"] == "semestral":
-        consultas = [
-            {"codigo_ibge": CODIGO_POA, "ano_de_referencia": ano}
-            for ano in range(inicio[0], fim[0] + 1)
-        ]
-    else:
-        consultas = [{"codigo_ibge": CODIGO_POA}]
+    consultas = _consultas_api(config, inicio, fim)
 
     lidos = 0
     for numero, consulta in enumerate(consultas, 1):
@@ -760,7 +845,10 @@ def _consultar_api(
             pagina += 1
             params = {**consulta, "limit": LIMITE_API, "offset": offset}
             resposta = _requisicao(sessao, "GET", url, params=params, timeout=(8, 60))
-            registros = _lista_registros(resposta.json())
+            try:
+                registros = _lista_registros(resposta.json())
+            finally:
+                resposta.close()
             if registros:
                 assinatura = hashlib.sha256(
                     json.dumps(registros, sort_keys=True, default=str).encode("utf-8")
@@ -781,7 +869,7 @@ def _consultar_api(
             offset += LIMITE_API
             if pagina > 100000:
                 raise RuntimeError("Limite de segurança de páginas da API excedido.")
-    notif.progresso(1.0)
+        notif.progresso(numero / len(consultas))
     return lidos
 
 
@@ -804,7 +892,9 @@ def extrair(
 
     if banco["name"] in API_CONFIG:
         url_api = API_BASE + API_CONFIG[banco["name"]]["path"]
-        writer = ExcelParticionado(destino, nome_base, [url_api], banco["title"], inicio, fim, notif)
+        writer = ExcelParticionado(
+            destino, nome_base, [url_api], banco["title"], inicio, fim, notif, cancelado=cancelado
+        )
         try:
             notif.status("Consultando a API oficial com filtro de Porto Alegre...")
             notif.progresso(None)
@@ -830,16 +920,16 @@ def extrair(
     recursos = _recursos_csv(banco, inicio, fim, avisos)
     if not recursos:
         raise ValueError("Não há arquivo CSV publicado para o período selecionado.")
-    cache = CacheDownloads()
     arquivos_zip = []
-    for i, recurso in enumerate(recursos, 1):
-        conferir_cancelamento(cancelado)
-        notif.log(f"Recurso {i}/{len(recursos)}: {recurso.get('name') or recurso['url']}")
-        zip_path = cache.obter(recurso["url"], notif, cancelado)
-        membros = _membros_csv(zip_path)
-        if not membros:
-            raise ValueError(f"O ZIP não contém CSV: {recurso['url']}")
-        arquivos_zip.append((recurso, zip_path, membros))
+    with CacheDownloads() as cache:
+        for i, recurso in enumerate(recursos, 1):
+            conferir_cancelamento(cancelado)
+            notif.log(f"Recurso {i}/{len(recursos)}: {recurso.get('name') or recurso['url']}")
+            zip_path = cache.obter(recurso["url"], notif, cancelado)
+            membros = _membros_csv(zip_path)
+            if not membros:
+                raise ValueError(f"O ZIP não contém CSV: {recurso['url']}")
+            arquivos_zip.append((recurso, zip_path, membros))
 
     # Une os cabeçalhos antes de escrever para comportar pequenas mudanças entre anos.
     sem_cabecalho = banco["name"] == "sisagua-cadastro-carro-pipa-procedencia"
@@ -860,7 +950,8 @@ def extrair(
 
     fontes = [r["url"] for r, _, _ in arquivos_zip]
     writer = ExcelParticionado(
-        destino, nome_base, fontes, banco["title"], inicio, fim, notif, colunas=colunas
+        destino, nome_base, fontes, banco["title"], inicio, fim, notif,
+        colunas=colunas, cancelado=cancelado,
     )
     lidos = 0
     try:
