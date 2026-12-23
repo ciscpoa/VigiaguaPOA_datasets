@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 import shutil
 import threading
@@ -28,6 +29,7 @@ TAREFAS: dict[str, "Tarefa"] = {}
 TRAVA = threading.RLock()
 VAGA = threading.BoundedSemaphore(1)
 EXPIRACAO_SEGUNDOS = 6 * 60 * 60
+LOGGER = logging.getLogger(__name__)
 
 
 class FilaOcupada(RuntimeError):
@@ -50,6 +52,7 @@ class Tarefa:
     resultado: dict = field(default_factory=dict)
     cancelamento: threading.Event = field(default_factory=threading.Event)
     criada_em: float = field(default_factory=time.time)
+    finalizada_em: float | None = None
 
     def log(self, mensagem: str):
         with TRAVA:
@@ -85,12 +88,17 @@ def _limpar_antigas():
     with TRAVA:
         antigas = [
             id_ for id_, t in TAREFAS.items()
-            if t.status != "running" and agora - t.criada_em > EXPIRACAO_SEGUNDOS
+            if (
+                t.status != "running"
+                and t.finalizada_em is not None
+                and agora - t.finalizada_em > EXPIRACAO_SEGUNDOS
+            )
         ]
-        for id_ in antigas:
-            tarefa = TAREFAS.pop(id_)
-            if tarefa.pasta:
-                shutil.rmtree(tarefa.pasta, ignore_errors=True)
+        removidas = [TAREFAS.pop(id_) for id_ in antigas]
+    # Excluir arquivos grandes sem bloquear os callbacks de andamento.
+    for tarefa in removidas:
+        if tarefa.pasta:
+            shutil.rmtree(tarefa.pasta, ignore_errors=True)
 
 
 def _registrar_arquivos(tarefa: Tarefa):
@@ -163,12 +171,14 @@ def _executar(tarefa: Tarefa):
         tarefa.mensagem = "Processamento cancelado. Nenhum resultado incompleto foi disponibilizado."
         tarefa.log("Operação cancelada pelo usuário.")
     except Exception as exc:
+        LOGGER.exception("Falha na tarefa %s (%s)", tarefa.id, tarefa.tipo)
         tarefa.status = "error"
         tarefa.progresso = None
         tarefa.mensagem = str(exc)
         tarefa.resultado = {"erro": str(exc)}
         tarefa.log(f"ERRO: {exc}")
     finally:
+        tarefa.finalizada_em = time.time()
         VAGA.release()
 
 
@@ -182,7 +192,14 @@ def iniciar(tipo: str, banco_nome: str | None = None, inicio=None, fim=None) -> 
             "Aguarde a conclusão para iniciar outro."
         )
     try:
-        banco = CATALOGO.por_nome(banco_nome) if banco_nome else None
+        if tipo in {"extracao", "teste"} and not banco_nome:
+            raise ValueError("Selecione um banco do SISAGUA antes de iniciar.")
+        try:
+            banco = CATALOGO.por_nome(banco_nome) if banco_nome else None
+        except KeyError as exc:
+            raise ValueError(
+                "O banco selecionado não está mais disponível. Atualize os bancos e tente novamente."
+            ) from exc
         id_ = uuid.uuid4().hex
         pasta = RAIZ / id_
         pasta.mkdir(parents=True, exist_ok=False)
@@ -211,6 +228,11 @@ def cancelar(id_: str) -> bool:
         tarefa.mensagem = "Cancelamento solicitado; aguardando o bloco atual terminar..."
         tarefa.log("Cancelamento solicitado pelo usuário.")
         return True
+
+
+def quantidade_ativas() -> int:
+    with TRAVA:
+        return sum(tarefa.status == "running" for tarefa in TAREFAS.values())
 
 
 def caminho_download(id_: str, nome: str) -> Path:
