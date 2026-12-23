@@ -97,6 +97,15 @@ python app.py
 
 Abra `http://127.0.0.1:8050`.
 
+## Testes automatizados
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+Os testes não fazem download das bases oficiais. Eles cobrem filtros de município e período, datas brasileiras e ISO, consultas à API, falhas de rede, geração e particionamento de XLSX, cancelamento, expiração e segurança das rotas de download.
+
 ## Estrutura
 
 - `app.py`: interface Dash, callbacks e rotas de download/health check.
@@ -105,9 +114,11 @@ Abra `http://127.0.0.1:8050`.
 - `catalogo_sisagua.json`: bancos e recursos oficiais.
 - `assets/`: estilos, fontes locais IBM Plex, imagem de Porto Alegre e logos institucionais.
 - `render.yaml` / `Procfile`: inicialização no Render.
+- `tests/` e `requirements-dev.txt`: testes automatizados de regressão e suas dependências adicionais.
 
 ## Verificações realizadas
 
+- 32 testes automatizados de regressão, sem acesso às bases oficiais durante a execução.
 - Navegação e validação de formulário em Chromium.
 - Teste de acesso em segundo plano e tratamento de falhas.
 - Extração real do CSV nacional de Infraestrutura Operacional, com 62 registros de Porto Alegre em 01/2015.

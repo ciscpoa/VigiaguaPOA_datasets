@@ -4,8 +4,8 @@
 from __future__ import annotations
 
 import os
+import re
 from datetime import datetime
-from pathlib import Path
 
 os.environ.setdefault("XDG_CACHE_HOME", "/tmp/sisaguapoa-cache")
 
@@ -48,11 +48,14 @@ def render_dicionarios():
 
 
 def periodo(texto: str | None, rotulo: str):
+    texto = (texto or "").strip()
     try:
-        data = datetime.strptime((texto or "").strip(), "%m/%Y")
+        if not re.fullmatch(r"(?:0[1-9]|1[0-2])/\d{4}", texto):
+            raise ValueError
+        data = datetime.strptime(texto, "%m/%Y")
         return data.year, data.month
     except ValueError:
-        raise ValueError(f"{rotulo} deve usar o formato MM/AAAA, por exemplo 01/2025.")
+        raise ValueError(f"{rotulo} deve usar o formato MM/AAAA, por exemplo 01/2025.") from None
 
 
 def validar_periodos(inicio_texto, fim_texto):
@@ -60,7 +63,8 @@ def validar_periodos(inicio_texto, fim_texto):
     fim = periodo(fim_texto, "A competência final")
     if inicio > fim:
         raise ValueError("A competência inicial não pode ser posterior à final.")
-    if (fim[0] * 12 + fim[1]) - (inicio[0] * 12 + inicio[1]) > 156:
+    meses = (fim[0] * 12 + fim[1]) - (inicio[0] * 12 + inicio[1]) + 1
+    if meses > 156:
         raise ValueError("Selecione no máximo 13 anos por extração para preservar a hospedagem gratuita.")
     return inicio, fim
 
@@ -426,7 +430,7 @@ def baixar(id_tarefa, nome):
 
 @server.route("/healthz")
 def healthz():
-    return jsonify({"status": "ok", "tarefas_ativas": sum(1 for t in tarefas.TAREFAS.values() if t.status == "running")})
+    return jsonify({"status": "ok", "tarefas_ativas": tarefas.quantidade_ativas()})
 
 
 @server.after_request
