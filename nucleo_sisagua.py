@@ -992,11 +992,14 @@ def testar_acesso(
     except Exception as exc:
         resultados.append(f"Portal do SUS: FALHOU — {exc}")
     conferir_cancelamento(cancelado)
-    try:
-        r = _requisicao(sessao, "GET", f"{API_BASE}/static/swagger.json", timeout=(6, 20))
-        resultados.append(f"API de Dados Abertos: OK (HTTP {r.status_code}).")
-    except Exception as exc:
-        resultados.append(f"API de Dados Abertos: FALHOU — {exc}")
+    if banco["name"] in API_CONFIG:
+        try:
+            r = _requisicao(sessao, "GET", f"{API_BASE}/static/swagger.json", timeout=(6, 20))
+            resultados.append(f"API de Dados Abertos: OK (HTTP {r.status_code}).")
+        except Exception as exc:
+            resultados.append(f"API de Dados Abertos: FALHOU — {exc}")
+    else:
+        resultados.append("API de Dados Abertos: não se aplica a este banco; a extração usa o CSV oficial.")
     conferir_cancelamento(cancelado)
     recursos = [r for r in banco.get("resources", []) if str(r.get("format", "")).upper() == "CSV"]
     if recursos:
