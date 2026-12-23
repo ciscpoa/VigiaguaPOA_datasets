@@ -20,6 +20,7 @@ from nucleo_sisagua import (
     _requisicao,
     _sessao,
     filtrar_dataframe,
+    testar_acesso as verificar_acesso_sisagua,
 )
 
 
@@ -184,6 +185,14 @@ class TestesRedeERecursos(unittest.TestCase):
             self.assertNotEqual(sessao.headers.get("Accept-Encoding"), "identity")
         finally:
             sessao.close()
+
+    def test_banco_sem_endpoint_nao_testa_api_desnecessariamente(self):
+        banco = {"name": "sisagua-controle-mensal-infraestrutura-operacional", "resources": []}
+        with patch("nucleo_sisagua._requisicao", return_value=RespostaFalsa(200)) as requisicao:
+            linhas = verificar_acesso_sisagua(banco, Notificador())
+        urls = [chamada.args[2] for chamada in requisicao.call_args_list]
+        self.assertFalse(any("/static/swagger.json" in url for url in urls))
+        self.assertTrue(any("não se aplica a este banco" in linha for linha in linhas))
 
     def test_ano_pode_ser_identificado_na_url_e_urls_duplicadas_sao_ignoradas(self):
         recurso = {"name": "CSV", "format": "CSV", "url": "https://exemplo.test/base_2024_csv.zip"}
