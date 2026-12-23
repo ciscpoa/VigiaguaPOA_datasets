@@ -149,7 +149,7 @@ def render_resultado(snap):
     return html.Div(children=[
         html.Div(className="aviso aviso-sucesso", children=[
             html.Strong(f"{linhas:,} registros prontos para download".replace(",", ".")),
-            html.P("Cada planilha tem no máximo 100.000 registros e uma aba Fontes."),
+            html.P("Cada planilha tem no máximo 50.000 registros e uma aba Fontes."),
         ]),
         html.Div(className="downloads", children=[
             link_arquivo(snap["id"], zip_principal, True) if zip_principal else None,
@@ -181,7 +181,7 @@ app.index_string = """<!DOCTYPE html>
         {%metas%}
         <title>{%title%}</title>
         <meta name="theme-color" content="#176a9d">
-        <meta name="description" content="VIGIAGUA: dados do município de Porto Alegre, com planilhas de até 100.000 registros.">
+        <meta name="description" content="VIGIAGUA: dados do município de Porto Alegre, com planilhas de até 50.000 registros.">
         {%favicon%}
         {%css%}
     </head>
@@ -210,7 +210,7 @@ app.layout = html.Div(className="app-shell", children=[
             html.P("Vigilância da Qualidade da Água para Consumo Humano", className="sobre-titulo"),
             html.H1("VIGIAGUA: Dados do município de Porto Alegre"),
             html.P(
-                "Escolha o banco e o período. O sistema filtra município e competência, processa em blocos e separa o resultado em arquivos de até 100.000 registros.",
+                "Escolha o banco e o período. O sistema filtra município e competência, processa em blocos e separa o resultado em arquivos de até 50.000 registros.",
                 className="texto-apoio",
             ),
         ]),

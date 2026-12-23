@@ -1,6 +1,6 @@
 # SisaguaPOA — aplicação Dash
 
-Página web para consultar dados abertos do SISAGUA, filtrar **Porto Alegre** e um período, processar os arquivos em blocos e baixar planilhas de até **100.000 registros** por arquivo.
+Página web para consultar dados abertos do SISAGUA, filtrar **Porto Alegre** e um período, processar os arquivos em blocos e baixar planilhas XLSX de até **50.000 registros** por arquivo.
 
 ## O que o usuário final precisa fazer
 
@@ -66,6 +66,7 @@ Com `autoDeploy` ativo, alterações enviadas ao repositório iniciam uma nova i
 
 ## Limites e cuidados
 
+- Cada planilha XLSX contém no máximo 50.000 registros. Resultados maiores são divididos em partes de 50.000 e também reunidos em um ZIP.
 - Uma extração por vez nesta instância, para controlar memória e CPU do plano gratuito.
 - A página deve permanecer aberta durante o processamento; o intervalo de atualização também mantém a atividade da sessão.
 - Os resultados são temporários e a tarefa expira após seis horas. Reinicializações da hospedagem podem removê-los antes; baixe o resultado ao final.
@@ -118,7 +119,7 @@ Os testes não fazem download das bases oficiais. Eles cobrem filtros de municí
 
 ## Verificações realizadas
 
-- 32 testes automatizados de regressão, sem acesso às bases oficiais durante a execução.
+- 36 testes automatizados de regressão, sem acesso às bases oficiais durante a execução.
 - Navegação e validação de formulário em Chromium.
 - Teste de acesso em segundo plano e tratamento de falhas.
 - Extração real do CSV nacional de Infraestrutura Operacional, com 62 registros de Porto Alegre em 01/2015.
