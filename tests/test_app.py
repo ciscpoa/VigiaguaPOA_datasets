@@ -45,5 +45,37 @@ class TestesRotasEEntradas(unittest.TestCase):
         self.assertIsInstance(resposta.get_json()["tarefas_ativas"], int)
 
 
+class TestesDiagnosticoAcesso(unittest.TestCase):
+    @staticmethod
+    def snapshot(testes):
+        return {"status": "done", "tipo": "teste", "resultado": {"testes": testes}}
+
+    def test_csv_disponivel_permite_extracao_mesmo_sem_portal_e_api(self):
+        snap = self.snapshot([
+            "Portal do SUS: FALHOU — conexão recusada",
+            "API de Dados Abertos: FALHOU — conexão recusada",
+            "Arquivo CSV/ZIP: OK (HTTP 200; 2,3 MB).",
+        ])
+        resultado = app.render_resultado(snap)
+        self.assertEqual(resultado.className, "aviso aviso-sucesso")
+        self.assertIn("Extração disponível pelo arquivo CSV/ZIP", str(resultado))
+
+    def test_api_disponivel_permite_extracao_sem_csv(self):
+        snap = self.snapshot(["API de Dados Abertos: OK (HTTP 200)."])
+        resultado = app.render_resultado(snap)
+        self.assertEqual(resultado.className, "aviso aviso-sucesso")
+        self.assertIn("Extração disponível pela API", str(resultado))
+
+    def test_nenhuma_fonte_disponivel_mantem_erro(self):
+        snap = self.snapshot([
+            "Portal do SUS: FALHOU — conexão recusada",
+            "API de Dados Abertos: FALHOU — conexão recusada",
+            "Arquivo CSV/ZIP: FALHOU — conexão recusada",
+        ])
+        resultado = app.render_resultado(snap)
+        self.assertEqual(resultado.className, "aviso aviso-erro")
+        self.assertIn("Nenhuma fonte de extração respondeu", str(resultado))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -111,10 +111,25 @@ def render_resultado(snap):
         ])
     if tipo == "teste":
         testes = snap["resultado"].get("testes", [])
-        falhou = any("FALHOU" in linha for linha in testes)
-        return html.Div(className="aviso aviso-erro" if falhou else "aviso aviso-sucesso", children=[
-            html.Strong("Há falhas de conexão" if falhou else "Todos os endereços responderam"),
-            html.P("Veja cada resultado no registro de execução." if falhou else "Você já pode iniciar a extração."),
+        api_ok = any("API de Dados Abertos: OK" in linha for linha in testes)
+        csv_ok = any("Arquivo CSV/ZIP: OK" in linha for linha in testes)
+        if not api_ok and not csv_ok:
+            return html.Div(className="aviso aviso-erro", children=[
+                html.Strong("Nenhuma fonte de extração respondeu"),
+                html.P("Veja cada resultado no registro de execução e tente novamente."),
+            ])
+        if csv_ok:
+            titulo = "Fontes de extração disponíveis" if api_ok else "Extração disponível pelo arquivo CSV/ZIP"
+            mensagem = (
+                "Você já pode iniciar a extração." if api_ok else
+                "O arquivo oficial respondeu. Portal e API são opcionais para esta contingência; você já pode iniciar a extração."
+            )
+        else:
+            titulo = "Extração disponível pela API"
+            mensagem = "A API oficial respondeu; você já pode iniciar a extração."
+        return html.Div(className="aviso aviso-sucesso", children=[
+            html.Strong(titulo),
+            html.P(mensagem),
         ])
     if tipo == "catalogo":
         return html.Div(className="aviso aviso-sucesso", children=[
